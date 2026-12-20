@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="4" x2="111" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8E6FF"/>
+      <stop offset="1" stop-color="#7B9FE8"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0" cy="0" r="1" gradientTransform="matrix(34 42 -37 30 47 42)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBC49E"/>
+      <stop offset="1" stop-color="#C9865F"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="34" y1="16" x2="95" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#44312C"/>
+      <stop offset="1" stop-color="#211F27"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="31" y1="91" x2="101" y2="131" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#567FD5"/>
+      <stop offset="1" stop-color="#293E8B"/>
+    </linearGradient>
+    <clipPath id="clip"><circle cx="64" cy="64" r="62"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <path fill="url(#bg)" d="M0 0h128v128H0z"/>
+    <circle cx="25" cy="27" r="18" fill="#fff" fill-opacity=".25"/>
+    <path fill="url(#shirt)" d="M16 128c3-23 18-38 37-41h23c20 4 34 18 37 41H16Z"/>
+    <path fill="#B87351" d="M52 76h25v25H52z"/>
+    <path fill="url(#hair)" d="M33 59c-8-8-8-23-4-33 4-10 12-15 20-15 7-9 19-9 26-4 10-3 21 5 21 15 9 5 12 16 7 28l-8 22-13-8-42 5-7 12-8-9 6-13Z"/>
+    <ellipse cx="64" cy="54" fill="url(#skin)" rx="26" ry="31"/>
+    <path fill="url(#hair)" d="M38 39c2-14 12-25 25-26 13-1 24 7 29 20-12 0-20-4-27-12-6 10-15 16-27 18Z"/>
+    <path stroke="#63443A" stroke-linecap="round" stroke-width="2.4" d="M49 50c4-3 8-3 11 0m8 0c4-3 8-3 11 0"/>
+    <ellipse cx="54" cy="58" fill="#FFF9EE" rx="5.2" ry="6.1"/>
+    <ellipse cx="75" cy="58" fill="#FFF9EE" rx="5.2" ry="6.1"/>
+    <circle cx="55" cy="59" r="2.6" fill="#302B2A"/>
+    <circle cx="74" cy="59" r="2.6" fill="#302B2A"/>
+    <circle cx="56" cy="58" r="1" fill="#fff"/>
+    <circle cx="75" cy="58" r="1" fill="#fff"/>
+    <ellipse cx="45" cy="69" fill="#D97566" fill-opacity=".35" rx="5" ry="3"/>
+    <ellipse cx="83" cy="69" fill="#D97566" fill-opacity=".35" rx="5" ry="3"/>
+    <path stroke="#8D4B45" stroke-linecap="round" stroke-width="2.4" d="M57 77c4 4 10 4 14 0"/>
+    <path fill="#fff" fill-opacity=".18" d="M30 106c10-9 22-14 34-14s24 5 34 14l-8 7H38l-8-7Z"/>
+  </g>
+  <circle cx="64" cy="64" r="61" stroke="#fff" stroke-opacity=".64" stroke-width="2"/>
+</svg>
