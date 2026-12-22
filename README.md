@@ -172,6 +172,42 @@ npm run lint
 npm run build
 ```
 
+## Deploy to Render and Vercel
+
+The backend can run as a Render web service with a Render PostgreSQL database. The Next.js dashboard can be deployed separately to Vercel.
+
+### 1. Create the Render PostgreSQL database
+
+Create a PostgreSQL database in Render and note its internal hostname, port, database name, username, and password. Keep the database and backend web service in the same Render region so the backend can use the internal database connection.
+
+### 2. Deploy the backend to Render
+
+Create a Render web service from this repository and use the repository root as its root directory. Render can build the service from the included `Dockerfile`.
+
+In the web service's **Environment** settings, add:
+
+| Key | Value |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<internal-hostname>:<port>/<database-name>` |
+| `SPRING_DATASOURCE_USERNAME` | The database username |
+| `SPRING_DATASOURCE_PASSWORD` | The database password |
+
+Use the hostname and port shown by Render. Do not copy the full `postgres://user:password@...` connection URL into `SPRING_DATASOURCE_URL`; use the JDBC URL format above and provide the credentials in their separate variables. Keep credentials in Render's environment settings, not in source control.
+
+The Dockerfile uses Render's `PORT` environment variable when starting Spring Boot. After deployment, check the service logs for a successful application startup. You can verify the API responds by opening `https://<backend-host>/api/accounts`.
+
+### 3. Deploy the frontend to Vercel
+
+Import the same repository into Vercel and set the project **Root Directory** to `frontend`. In the Vercel project's environment variables, add:
+
+| Key | Value |
+|---|---|
+| `SPRING_API_URL` | `https://<backend-host>` |
+
+Use the deployed backend's HTTPS origin without a trailing slash. Set the variable for each Vercel environment you use (Production, Preview, or Development), then redeploy. The frontend's Next.js rewrites forward `/api/...` requests to this backend.
+
+Open the deployed Vercel URL and check that accounts and transactions load. If API requests fail, verify `SPRING_API_URL` and review the Vercel build/runtime logs and Render service logs.
+
 ## API surface
 
 | Method | Endpoint | Purpose |
